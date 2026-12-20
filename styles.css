@@ -1,0 +1,307 @@
+:root {
+    --bg:           #f4f1ea;
+    --bg-accent:    #ebe6dc;
+    --surface:      #ffffff;
+    --obsidian:     #111211;
+    --charcoal:     #242624;
+    --gold:         #997a3d;
+    --gold-tint:    rgba(153, 122, 61, 0.14);
+    --text:         #191b19;
+    --text-muted:   #636562;
+    --border:       #e0dad0;
+    --error:        #a11d1d;
+    --success:      #1a5936;
+    --shadow-card:  0 28px 64px rgba(17, 18, 17, 0.08), 0 2px 6px rgba(17, 18, 17, 0.04);
+    --font-serif:   "Georgia", "Times New Roman", Times, serif;
+    --font-sans:    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100vh;
+    background: radial-gradient(circle at 50% 0%, #faf8f4 0%, var(--bg) 65%, var(--bg-accent) 100%);
+    color: var(--text);
+    font-family: var(--font-sans);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    flex-direction: column;
+}
+
+.main-container {
+    flex: 1;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 56px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Double-Framed Contact Card */
+.contact-card {
+    position: relative;
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 46px 44px;
+    box-shadow: var(--shadow-card);
+}
+
+/* Inner Champagne Hairline Border */
+.contact-card::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(153, 122, 61, 0.25);
+    pointer-events: none;
+}
+
+.card-header {
+    text-align: center;
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+}
+
+.card-header::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 48px;
+    height: 3px;
+    background: var(--gold);
+}
+
+.card-eyebrow {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+}
+
+.contact-card h1 {
+    font-family: var(--font-serif);
+    font-size: 1.75rem;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    color: var(--obsidian);
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    position: relative;
+    z-index: 1;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.field-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.input-shell {
+    position: relative;
+}
+
+.field-input {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1px solid var(--border);
+    background: #fcfbf9;
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 0.94rem;
+    outline: none;
+    transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.field-input::placeholder {
+    color: #9e9b95;
+    font-weight: 400;
+}
+
+.field-input:focus {
+    background: var(--surface);
+    border-color: var(--gold);
+    box-shadow: 0 4px 16px var(--gold-tint);
+}
+
+/* Animated Gold Underline Accent on Focus */
+.input-bar {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    transition: width 0.3s ease, left 0.3s ease;
+    pointer-events: none;
+}
+
+.field-input:focus + .input-bar {
+    width: 100%;
+    left: 0;
+}
+
+textarea.field-input {
+    resize: vertical;
+    min-height: 118px;
+    line-height: 1.65;
+}
+
+.char-counter {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+}
+
+.hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.recaptcha-wrap {
+    display: flex;
+    justify-content: center;
+    padding: 4px 0;
+}
+
+.form-msg {
+    font-size: 0.82rem;
+    font-weight: 500;
+    text-align: center;
+    min-height: 1.2em;
+}
+.form-msg.error   { color: var(--error); }
+.form-msg.success { color: var(--success); }
+.form-msg.info    { color: var(--text-muted); }
+
+.submit-btn {
+    position: relative;
+    overflow: hidden;
+    background: var(--obsidian);
+    color: #ffffff;
+    border: 1px solid var(--obsidian);
+    padding: 15px 24px;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.15s ease;
+    width: 100%;
+}
+
+.submit-btn:hover,
+.submit-btn:focus-visible {
+    background: var(--gold);
+    border-color: var(--gold);
+    outline: none;
+}
+
+.submit-btn:active {
+    transform: translateY(1px);
+}
+
+.submit-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* Clean, Organised Footer */
+.site-footer {
+    background: var(--obsidian);
+    color: #d8d5ce;
+    border-top: 2px solid var(--gold);
+    font-size: 0.8rem;
+}
+
+.footer-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 36px 28px 28px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-col h2 {
+    font-family: var(--font-serif);
+    font-size: 0.76rem;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+}
+
+.footer-col p {
+    color: #a8a49c;
+    line-height: 1.65;
+    font-size: 0.78rem;
+}
+
+.footer-bottom {
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 0.73rem;
+    color: #85827a;
+}
+
+@media (max-width: 880px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+}
+
+@media (max-width: 580px) {
+    .main-container {
+        padding: 32px 16px;
+    }
+    .contact-card {
+        padding: 34px 24px;
+    }
+}
